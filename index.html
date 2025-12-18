@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A simple man · 杨涛的个人宇宙</title>
+    <!-- 引入样式文件：控制颜色、排版、布局 -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- 顶部导航栏：包含网站 Logo 和各个板块的跳转链接 -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="logo">
+          <span class="logo-main">A simple man</span>
+          <span class="logo-sub">YANG TAO</span>
+        </div>
+        <nav class="nav">
+          <!-- 使用锚点链接跳转到不同 section -->
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#moments">Moments</a>
+          <a href="#timeline">Timeline</a>
+          <a href="#style">Style</a>
+          <a href="#future">Future</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero 区域：第一屏大标题，营造“超级明星”氛围 -->
+    <section id="home" class="section hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">A SUPERSTAR IN THE MAKING</p>
+          <h1>THIS IS<br />YANG TAO</h1>
+          <p class="hero-subtitle">
+            程序员转行Ai训练师，寻找着新的人生方向
+          </p>
+          <button class="btn-primary" data-scroll-to="#about">
+            走进我的宇宙
+          </button>
+        </div>
+        <div class="hero-side-text">
+          <p>
+            「像 Transformer 架构一样：从前馈走向注意力，从执行走向理解。」
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About 区域：介绍杨涛是谁 -->
+    <section id="about" class="section section-light">
+      <div class="container split">
+        <div class="text-block">
+          <h2 class="section-title">ABOUT<br />YANG TAO</h2>
+          <p>
+            我是杨涛，一名从传统软件开发转向人工智能领域的训练师。
+          </p>
+          <p>
+            比起“完美”的代码，我更在意“真实”的问题和“持续进化”的能力。
+          </p>
+          <p>
+            这个网站，就是我把这些思考、探索和试错慢慢摊开的一本数字笔记。
+          </p>
+          <p>
+            也许现在的我，还没成为 AI 领域的“超级明星”，
+          </p>
+          <p>
+            但我相信：只要保持好奇、动手实践、认真前行，
+          </p>
+          <p>
+            每一段看似普通的代码、每一个微小的顿悟，
+          </p>
+          <p>
+            都会在未来某个时刻，悄然闪光。
+          </p>
+        </div>
+        <div class="visual-block">
+          <!-- 人物卡片：使用真实照片，营造杂志感的小海报效果 -->
+          <div class="portrait-card">
+            <div class="portrait-photo-frame">
+              <img src="me.jpg" alt="杨涛" class="portrait-photo" />
+            </div>
+            <div class="portrait-info">
+              <span class="label">NAME</span>
+              <span class="value">YANG TAO</span>
+            </div>
+            <div class="portrait-info">
+              <span class="label">MOOD</span>
+              <span class="value">A SIMPLE MAN · BELIEVE IN YOURSELF</span>
+            </div>
+            <p class="portrait-caption">
+              夜色里的路边一坐，也是认真生活的一页——简单、松弛，但始终相信自己。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Moments 区域：高光时刻卡片（内容先用示例文案，后期可替换） -->
+    <section id="moments" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">MY SUPERSTAR MOMENTS</h2>
+          <p class="section-subtitle">
+            不是聚光灯下才叫高光，有时只是某个突然勇敢的瞬间。
+          </p>
+        </div>
+        <div class="card-grid">
+          <article class="card">
+            <h3 class="card-title">第一次不再躲在“确定性”后面</h3>
+            <p class="card-text">
+                那天团队讨论一个模糊的用户行为预测需求，我本能想说：“等标签对齐再说吧。”
+                可话到嘴边，我却打开笔记本，试着用时序建模去解释它。
+                声音有点虚，手心微微出汗，
+                但那五分钟，我知道自己真的从“写逻辑的人”，往“理解智能的人”，迈了一小步。
+            </p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">一次普通到不普通的模型迭代</h3>
+            <p class="card-text">
+                A/B 测试结果出来，指标没冲到第一，却是我第一次完全问心无愧地交付。
+                没有抄现成方案，没有靠调参玄学，而是认真拆解了问题、验证了假设、解释了失败。
+                那一刻我明白：真正的进步，不一定是 SOTA（State-of-the-Art），
+            </p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">发现自己真正入门的那个深夜</h3>
+            <p class="card-text">
+                很久之前看到 Transformer 公式就头疼，觉得 attention 机制像黑箱。
+                某个凌晨，调试完最后一行训练代码，突然看懂了那篇 paper 里的一处推导。
+                不是突然开窍，
+                而是所有啃过的文档、跑崩的实验、画废的草图，
+                在那一刻，悄悄站到了我身后，托住了我的理解。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline 区域：成长时间线 -->
+    <section id="timeline" class="section section-light">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">TIMELINE</h2>
+          <p class="section-subtitle">
+            每一年的杨涛，都在为下一年的“超级明星版本”打底。
+          </p>
+        </div>
+        <div class="timeline">
+          <!-- 每一个 timeline-item 代表一个年份节点，可以根据自己情况修改文字 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-year">1993</span>
+              <p class="timeline-text">我来到这个世界，故事正式开始。</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-year">2021</span>
+              <p class="timeline-text">重新像儿时一样动手修自己的摩托车，发现原来自己好久没有真实的活着。</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-year">2022</span>
+              <p class="timeline-text">机缘巧合参与到赛车运动，开始相信“也许我可以”。</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot timeline-dot-gold"></div>
+            <div class="timeline-content">
+              <span class="timeline-year">2025</span>
+              <p class="timeline-text">入局AI，让喜欢的事情变成真正的力量。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Style & Gallery 区域：风格/作品格子（先用占位内容） -->
+    <section id="style" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">STYLE &amp; GALLERY</h2>
+          <p class="section-subtitle">
+            这里是一些代表我的小碎片，像贴在本子里的贴纸，也是贴在生活里的印记。
+          </p>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <div class="gallery-photo-frame">
+              <img src="PHOTO1.jpg" alt="杨涛日常照片 1" class="gallery-photo" />
+            </div>
+            <p class="gallery-caption">安静的角落，也是我最容易发光的地方。</p>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-photo-frame">
+              <img src="PHOTO2.jpg" alt="杨涛日常照片 2" class="gallery-photo" />
+            </div>
+            <p class="gallery-caption">有时候认真到忘记世界，只记得手上的这件事。</p>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-photo-frame">
+              <img src="PHOTO3.jpg" alt="杨涛日常照片 3" class="gallery-photo" />
+            </div>
+            <p class="gallery-caption">不一定是最炫的颜色，但永远是最真实的自己。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Future Vision 区域：未来宣言 -->
+    <section id="future" class="section section-light">
+      <div class="container narrow">
+        <h2 class="section-title">FUTURE VISION</h2>
+        <p class="future-text">
+          我不急着立刻成为谁眼中的“完美主角”。我更想做的是，在自己的节奏里，一点一点变成更喜欢的那个自己。
+        </p>
+        <p class="future-text">
+          未来的我，希望依然保持好奇、认真和温柔，不被轻易定义，也不轻易否定别人。就像一双经典球鞋，从球场走到街头，从今天走到未来，每一处磨损，都是一段只属于我的故事。
+        </p>
+        <p class="future-text">
+          如果有一天你在某个地方突然想起“杨涛”这个名字，希望那是因为，你记得有一个人，即使普通，也一直在努力发光。
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact 区域：联系方式和链接 -->
+    <section id="contact" class="section">
+      <div class="container split">
+        <div class="text-block">
+          <h2 class="section-title">CONTACT</h2>
+          <p class="section-subtitle">
+            如果你看到这里，我们已经离得不远了。
+          </p>
+          <ul class="contact-list">
+            <li>
+              <span class="contact-label">EMAIL</span>
+              <span class="contact-value">1204118897@qq.com</span>
+            </li>
+            <li>
+              <span class="contact-label">SOCIAL</span>
+              <span class="contact-value">小红书：<a href="https://xhslink.com/m/WvG9vwlZIM" target="_blank" rel="noopener noreferrer" class="contact-link">点击访问</a></span>
+            </li>
+          </ul>
+        </div>
+        <div class="visual-block">
+          <!-- 简单的“星星”SVG 占位，代表 SUPERSTAR 的感觉 -->
+          <div class="star-card">
+            <svg
+              class="star-icon"
+              viewBox="0 0 64 64"
+              aria-hidden="true"
+            >
+              <!-- 一个简单的几何星形，用金色描边 -->
+              <polygon
+                points="32,4 39,24 60,24 42,36 48,56 32,44 16,56 22,36 4,24 25,24"
+              />
+            </svg>
+            <p class="star-caption">KEEP SHINING.<br />NEVER DIM YOUR LIGHT.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 页脚区域：版权信息和一句态度短句 -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span class="footer-copy">© 2025 YANG TAO. ALL RIGHTS RESERVED.</span>
+        <span class="footer-tagline">SUPERSTAR IS A STATE OF MIND.</span>
+      </div>
+    </footer>
+
+    <!-- 引入脚本文件：处理平滑滚动等简单交互 -->
+    <script src="script.js"></script>
+  </body>
+  </html>
+
+

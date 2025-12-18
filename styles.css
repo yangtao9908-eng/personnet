@@ -1,0 +1,684 @@
+/* 
+  全局样式设置：
+  - 使用黑白为主色，金色作为点缀
+  - 保持页面干净、留白充足，营造“杂志感”
+*/
+
+/* CSS 变量：方便统一管理颜色 */
+:root {
+  --color-bg: #ffffff;
+  --color-text: #111111;
+  --color-muted: #777777;
+  --color-border: #e5e5e5;
+  --color-black: #000000;
+  --color-gold: #d4af37; /* 金色点缀，可调整为自己喜欢的金色 */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", sans-serif;
+}
+
+/* 全局基础样式 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 容器：控制左右留白和最大宽度 */
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* 顶部导航栏样式 */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.logo-main {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.logo-sub {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--color-muted);
+}
+
+.nav {
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.nav a {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--color-gold);
+  transition: width 0.2s ease;
+}
+
+.nav a:hover::after,
+.nav a.is-active::after {
+  width: 100%;
+}
+
+/* 页面区块通用样式 */
+.section {
+  padding: 80px 0;
+}
+
+.section-light {
+  background-color: #f7f7f7;
+}
+
+.hero {
+  padding-top: 96px;
+  padding-bottom: 96px;
+  background-color: var(--color-black);
+  color: #f7f7f7;
+}
+
+.hero-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: flex-end;
+}
+
+.hero-text {
+  flex: 1.6;
+  min-width: 260px;
+}
+
+.hero-side-text {
+  flex: 1;
+  min-width: 220px;
+  font-size: 14px;
+  color: #cccccc;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  padding-left: 20px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin: 0 0 12px;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 7vw, 64px);
+  letter-spacing: 0.08em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+}
+
+.hero-subtitle {
+  max-width: 420px;
+  font-size: 14px;
+  color: #e0e0e0;
+  margin-bottom: 24px;
+}
+
+.btn-primary {
+  padding: 10px 26px;
+  border-radius: 999px;
+  border: 1px solid var(--color-gold);
+  background-color: transparent;
+  color: #f7f7f7;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-gold);
+  color: #111111;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* 分栏布局：左文字右视觉 */
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.text-block {
+  flex: 1.4;
+  min-width: 260px;
+}
+
+.visual-block {
+  flex: 1;
+  min-width: 240px;
+}
+
+.section-title {
+  font-size: 26px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 8px;
+}
+
+/* Section 标题下方的金色装饰线 */
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-gold), rgba(212, 175, 55, 0.3));
+}
+
+.section-subtitle {
+  margin: 0 0 24px;
+  color: var(--color-muted);
+  font-size: 14px;
+  position: relative;
+  padding-left: 16px;
+}
+
+/* Section 副标题前的金色小装饰 */
+.section-subtitle::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 1px;
+  background-color: var(--color-gold);
+  opacity: 0.6;
+}
+
+.section-header {
+  margin-bottom: 32px;
+}
+
+.narrow {
+  max-width: 720px;
+}
+
+/* About 区域中的“人物卡片” */
+.portrait-card {
+  border-radius: 16px;
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-gold);
+  padding: 20px;
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #fafafa 40%,
+    #f5f3eb 100%
+  );
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.08);
+}
+
+.portrait-photo-frame {
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  /* 可选：限制一下最大高度，避免照片过高撑开布局 */
+  max-height: 360px;
+}
+
+.portrait-photo {
+  display: block;
+  width: 100%;
+  height: auto; /* 让图片按原比例缩放显示 */
+  object-fit: cover; /* 如果图片比例稍有差异，尽量保持填满容器 */
+}
+
+.portrait-circle {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 2px solid var(--color-gold);
+  margin-bottom: 16px;
+  background: radial-gradient(circle at 30% 20%, #ffffff, #dcdcdc);
+}
+
+.portrait-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.portrait-info .label {
+  color: var(--color-muted);
+  letter-spacing: 0.14em;
+}
+
+.portrait-info .value {
+  font-weight: 600;
+}
+
+.portrait-caption {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+/* 卡片网格（Moments） */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card {
+  border-radius: 16px;
+  border: 1px solid var(--color-border);
+  border-left: 3px solid transparent;
+  padding: 20px;
+  background-color: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+  transition: transform 0.15s ease, box-shadow 0.15s ease,
+    border-color 0.15s ease, border-left-color 0.15s ease;
+  position: relative;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20px;
+  width: 3px;
+  height: 20px;
+  background: var(--color-gold);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 40px rgba(212, 175, 55, 0.12);
+  border-color: rgba(212, 175, 55, 0.5);
+  border-left-color: var(--color-gold);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card-title {
+  font-size: 16px;
+  margin-top: 0;
+  margin-bottom: 10px;
+  position: relative;
+  padding-left: 16px;
+}
+
+/* 卡片标题前的金色小装饰点 */
+.card-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-gold);
+}
+
+.card-text {
+  font-size: 14px;
+  color: #333333;
+  margin: 0;
+}
+
+/* 时间线样式 */
+.timeline {
+  border-left: 2px solid rgba(212, 175, 55, 0.3);
+  margin-left: 16px;
+  padding-left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -33px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 2px solid rgba(212, 175, 55, 0.5);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+.timeline-dot-gold {
+  border-color: var(--color-gold);
+  background-color: var(--color-gold);
+}
+
+.timeline-content {
+  padding-left: 4px;
+}
+
+.timeline-year {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.timeline-text {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #333333;
+}
+
+/* Gallery（风格与作品） */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.gallery-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gallery-photo-frame {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid rgba(212, 175, 55, 0.6);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+}
+
+.gallery-photo-frame::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 14px;
+  border: 1px solid var(--color-gold);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.gallery-item:hover .gallery-photo-frame {
+  border-color: var(--color-gold);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.2);
+}
+
+.gallery-item:hover .gallery-photo-frame::after {
+  opacity: 1;
+}
+
+.gallery-photo {
+  display: block;
+  width: 100%;
+  height: 240px; /* 统一高度，可以根据实际效果微调数值 */
+  object-fit: cover; /* 轻微裁切，保证画面铺满且比例统一 */
+}
+
+.gallery-placeholder {
+  border-radius: 14px;
+  border: 1px dashed rgba(212, 175, 55, 0.7);
+  padding: 32px 12px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.gallery-caption {
+  font-size: 13px;
+  color: #333333;
+}
+
+/* Future Vision 文案 */
+.future-text {
+  font-size: 14px;
+  color: #333333;
+  margin-bottom: 16px;
+  position: relative;
+  padding-left: 20px;
+}
+
+/* Future Vision 段落前的金色装饰 */
+.future-text::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--color-gold);
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+/* Contact 区域 */
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-label {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  display: block;
+  position: relative;
+  padding-left: 12px;
+}
+
+/* Contact 标签前的金色装饰线 */
+.contact-label::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 1px;
+  background-color: var(--color-gold);
+}
+
+.contact-value {
+  font-size: 14px;
+}
+
+/* Contact 区域的可点击链接样式 */
+.contact-link {
+  color: var(--color-text);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+  transition: border-color 0.2s ease, color 0.2s ease;
+  position: relative;
+}
+
+.contact-link:hover {
+  color: var(--color-gold);
+  border-bottom-color: var(--color-gold);
+}
+
+/* 星星卡片（简单 SVG 图标） */
+.star-card {
+  border-radius: 16px;
+  border: 2px solid rgba(212, 175, 55, 0.3);
+  border-top: 3px solid var(--color-gold);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background: radial-gradient(circle at top, rgba(255, 250, 240, 0.8), #f5f5f5);
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.1);
+}
+
+.star-icon {
+  width: 64px;
+  height: 64px;
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-width: 2;
+}
+
+.star-caption {
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* 页脚样式 */
+.site-footer {
+  border-top: 2px solid rgba(212, 175, 55, 0.2);
+  background: linear-gradient(180deg, #fafafa 0%, #f5f5f5 100%);
+  padding: 18px 0;
+  position: relative;
+}
+
+/* 页脚顶部的金色细线装饰 */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--color-muted);
+}
+
+.footer-tagline {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* 响应式：在手机等小屏幕上调整布局 */
+@media (max-width: 768px) {
+  .header-inner {
+    height: auto;
+    padding: 10px 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .hero-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero {
+    padding-top: 80px;
+  }
+
+  .card-grid,
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline {
+    margin-left: 10px;
+    padding-left: 18px;
+  }
+}
+
+
